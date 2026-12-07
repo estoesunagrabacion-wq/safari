@@ -5,7 +5,7 @@
 :root{--bg:#e5202e;--dot:#c91322;--k:#141414;--y:#ffe600;--r:#e5202e;--c:#00aeec;--m:#f1008c;--g:#8fd400;--p:#fbfbf8}
 body[data-l="2"]{--bg:#7cc400;--dot:#67a800}body[data-l="3"]{--bg:#e0008a;--dot:#c00075}body[data-l="4"]{--bg:#5a17c9;--dot:#4a0fae}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:radial-gradient(var(--dot) 34%,#0000 37%) 0 0/14px 14px,radial-gradient(var(--dot) 34%,#0000 37%) 7px 7px/14px 14px,var(--bg);color:var(--k);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip;min-height:100vh}
-#app{max-width:820px;margin:auto;padding:0 0 56px}#app.home{max-width:1200px}body[data-l="4"] .cv{rotate:-1.4deg}
+#app{max-width:820px;margin:auto;padding:0 0 96px}#app.home{max-width:1200px}body[data-l="4"] .cv{rotate:-1.4deg}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #000}
 h1,h2,h3{font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2,h3{font-family:Righteous,sans-serif}img{display:block;max-width:100%}
 .hm{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:34px;padding:26px 24px;align-items:start}
@@ -38,6 +38,7 @@ textarea,input[type=text]{width:100%;font:18px/1.5 Alegreya,serif;border:3px sol
 .pa{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:14px 0}.pa div{border:3px dashed #888;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:400 18px/1 "League Gothic";color:#555;padding:10px}.pa .si{border:4px solid var(--k);background:var(--y);color:var(--k);rotate:-8deg}.pa .si:nth-child(3n){background:#ff8ac8}.pa .si:nth-child(3n+1){background:#5ad4ff}
 @keyframes cr{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.cr{animation:cr .25s 2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.au{position:fixed;z-index:9;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px}.au button{background:var(--k);color:#fff;border:3px solid #fff;min-height:44px;padding:4px 12px;font:400 15px Righteous}.au button[aria-pressed=false]{background:#fff;color:var(--k);border-color:var(--k)}
 </style></head><body data-l="0"><main id="app" aria-live="polite"></main><script>{
 const REG={A:'Es un anacronismo',M:'Es magia',C:'Se contradice'};
 const V=[
@@ -142,7 +143,7 @@ const A={
 home(){const l=lv(),g=SG[l],n=[['Safari','Reparar relatos que alguien alteró','v2','vList',S.t,V],['Fábrica de mundos','Inventar un mundo y que no se derrumbe','of1','wList',S.w,W],['Aduana galáctica','Descubrir de qué género viene cada pasajero','of2','cList',S.c,C]],b=['Zafari','Favrica de mundos','Huaduana galactica'];
 const [w1,...w2]=g[0].split(' ');let z='';for(let i=0;i<32;i++){const r=i%2?38:50,a=i*Math.PI/16;z+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)}
 show(`<div class="hm"><div class="cv"><div class="top"><span>${l>2?'Disiembre':'Diciembre'} de 2026</span><span>${l>3?'25 hueboz':'25 centavos'}</span></div><div class="mast"><h1><span>${w1}</span><em>${w2.join(' ')}</em></h1></div><div class="art">${hero()}</div><div class="bu"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${z}Z" fill="#ffe600" stroke="#141414" stroke-width="2.5"/></svg><b><big>${ALL}</big>misiones</b></div><p class="cl">${g[1]}</p></div><div class="ix"><h2>${l>2?'En heste numero':'En este número'}</h2><div class="of">${n.map((x,i)=>po(x[3],null,x[2],`<h2>${l>2?b[i]:x[0]}</h2>`,x[1],Object.keys(x[4]).length+' de '+x[5].length)).join('')}</div><div class="st"><span>${g[2]}</span><span>${g[3]}</span><span class="bf">${BF}${S.m} ${S.m==1?'mariposa pisada':'mariposas pisadas'}</span></div><div class="lk"><button data-a="pass">Mi pasaporte: ${tot()} de ${ALL}</button><button data-a="help">Cómo se juega</button></div></div></div>`,1)},
-help(){show(bar()+`<div class="sh"><h2>Reglamento de la empresa</h2><p>Acabás de entrar a trabajar en la empresa de safaris de «El ruido del trueno». Hay una sola regla: <b>no pisar mariposas</b>.</p><p>Cada error, en cualquier oficina, es una mariposa pisada. Con cada una cambia un poco el presente: mirá bien la tapa. Si terminás una misión sin errores, liberás dos.</p><h3>Las tres oficinas</h3><p><b>Safari.</b> Seis relatos de seis épocas, con tres alteraciones cada uno: algo que esa época no podía conocer, algo mágico y algo que se contradice. Después, hay que encontrar el nóvum.</p><p><b>Fábrica de mundos.</b> Elegís un nóvum y le ponés dos reglas. Si las olvidás, el mundo se parte. Con el que sobreviva, escribís el comienzo de un cuento.</p><p><b>Aduana galáctica.</b> Cuatro pasajeros declaran lo mismo, pero vienen de géneros distintos. Las preguntas no alcanzan para todos.</p><h3>Para docentes</h3><p>La app trabaja nóvum, plausibilidad, coherencia, historia del género y la diferencia entre ciencia ficción, fantástico y maravilloso. Los relatos son originales. El avance se guarda solo en este navegador, y desde el pasaporte cada alumno puede copiar un informe para entregar.</p><button class="bt" data-a="reset">Borrar todo y empezar de nuevo</button></div>`)},
+help(){show(bar()+`<div class="sh"><h2>Reglamento de la empresa</h2><p>Acabás de entrar a trabajar en la empresa de safaris de «El ruido del trueno». Hay una sola regla: <b>no pisar mariposas</b>.</p><p>Cada error, en cualquier oficina, es una mariposa pisada. Con cada una cambia un poco el presente: mirá bien la tapa. Si terminás una misión sin errores, liberás dos.</p><h3>Las tres oficinas</h3><p><b>Safari.</b> Seis relatos de seis épocas, con tres alteraciones cada uno: algo que esa época no podía conocer, algo mágico y algo que se contradice. Después, hay que encontrar el nóvum.</p><p><b>Fábrica de mundos.</b> Elegís un nóvum y le ponés dos reglas. Si las olvidás, el mundo se parte. Con el que sobreviva, escribís el comienzo de un cuento.</p><p><b>Aduana galáctica.</b> Cuatro pasajeros declaran lo mismo, pero vienen de géneros distintos. Las preguntas no alcanzan para todos.</p><p><b>Música y sonidos.</b> Se apagan con los botones de abajo. Prestá atención a la música: cambia con la época y se desafina con cada mariposa.</p><h3>Para docentes</h3><p>La app trabaja nóvum, plausibilidad, coherencia, historia del género y la diferencia entre ciencia ficción, fantástico y maravilloso. Los relatos son originales. El avance se guarda solo en este navegador, y desde el pasaporte cada alumno puede copiar un informe para entregar.</p><button class="bt" data-a="reset">Borrar todo y empezar de nuevo</button></div>`)},
 reset(x,el){if(!el.dataset.y){el.dataset.y=1;el.textContent='¿Seguro? Se borran los sellos y los cuentos. Tocá otra vez para confirmar.';return}S={n:'',m:0,t:{},w:{},c:{}};save();A.home()},
 vList(){show(bar()+`<div class="sh dk"><h2>Safari</h2><p>Alguien se salió del Sendero y seis relatos quedaron alterados. Elegí adónde viajar.</p><div class="gr">${V.map((v,i)=>po('v',i,'v'+i,`<span class="yr">${v.y}</span><h2>${v.t}</h2>`,'','',i in S.t?'Reparado':'')).join('')}</div></div>`)},
 v(i){P={i:+i,e:0,fx:{},ph:1,sel:null};drawV();scrollTo(0,0)},
@@ -173,8 +174,65 @@ function drawR(){const w=W[P.i],r=w.r[P.r.length];show(bar('wList')+`<div class=
 function drawS(x=''){const w=W[P.i],s=w.s[P.ord[P.n]];show(bar('wList')+`<div class="sh">${planet(Math.min(P.k,3))}<h3 style="margin-top:0">${w.t}</h3>${rules()}<p>Escena ${P.n+1} de 6. ¿Puede pasar en tu mundo?</p><div class="sp sc">${s[0]}</div>${P.done?'':`<div class="ch two"><button class="bt" data-a="wj" data-x="1">Sí, puede pasar</button><button class="bt" data-a="wj" data-x="0">No puede pasar</button></div>`}${x}</div>`);if(x)seeFb()}
 function drawK(){const w=W[P.i],pick=P.c!=null;let d='';try{d=localStorage.getItem(K+w.id)||''}catch(e){}show(bar('wList')+`<div class="sh">${planet(P.k)}<h2>Tu mundo se sostiene</h2>${P.fin}${rules()}${pick?`<h3>${w.k[P.c]}</h3><p>Escribí el comienzo del cuento. No expliques las reglas: hacé que le pasen a alguien.</p><label for="wn">Título</label><input type="text" id="wn" maxlength="80"><label for="tx">Comienzo</label><textarea id="tx"></textarea><p id="er" role="status" style="color:#a52a14"></p>${go('wsave','Guardar y sellar')}`:`<h3>¿Con qué arranca tu cuento?</h3><div class="ch">${w.k.map((t,j)=>`<button class="bt" data-a="wk" data-x="${j}">${t}</button>`).join('')}</div>`}</div>`);const t=$('#tx');if(t){t.value=d;t.oninput=()=>{try{localStorage.setItem(K+w.id,t.value)}catch(e){}}}}
 function drawC(x=''){const c=C[P.i],p=c.p[P.ord[P.n]],Q=['¿Cómo lo explica?','¿Cómo reaccionan?'];show(bar('cList')+`<div class="sh"><p>Pasajero ${P.n+1} de 4. Te ${P.q==1?'queda':'quedan'} <b>${P.q} ${P.q==1?'pregunta':'preguntas'}</b> en este turno.</p><div class="ps">${pic('p'+FC[P.i][P.ord[P.n]])}<div><b>${p[0]} declara:</b><div class="d">${c.t}</div></div></div>${P.as.map((a,j)=>a?`<div class="sp"><b>${Q[j]}</b> ${p[j+1]}</div>`:'').join('')}${P.st?'':`<div class="ch two q">${Q.map((t,j)=>P.as[j]?'':`<button class="bt" data-a="cq" data-x="${j}" ${P.q<1?'disabled':''}>${t}</button>`).join('')}</div><h3>Sellar como</h3><div class="ch two">${Object.keys(G).map(g=>`<button class="bt" data-a="cs" data-x="${g}">${G[g]}</button>`).join('')}</div>`}${x}</div>`);if(x)seeFb()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){A[b.dataset.a](b.dataset.x,b);if(/List|home|pass|help/.test(b.dataset.a))scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){auInit();const m0=S.m,l0=lv();A[b.dataset.a](b.dataset.x,b);afterAct(b.dataset.a,m0,l0);if(/List|home|pass|help/.test(b.dataset.a))scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('span[data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('input',e=>{if(e.target.id=='nm'){S.n=e.target.value;save()}});
+/* ---- música y sonidos: todo sintetizado ---- */
+let au=null,pf={m:1,s:1};try{Object.assign(pf,JSON.parse(localStorage.getItem('safari1a'))||{})}catch(e){}
+const hz=n=>440*2**((n-69)/12);
+function auInit(){if(au){if(au.x.state!='running')au.x.resume();return}
+const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{const x=new C(),k=x.createDynamicsCompressor(),m=x.createGain(),s=x.createGain(),d=x.createDelay(1),f=x.createGain(),w=x.createGain(),lp=x.createBiquadFilter();
+k.threshold.value=-16;k.ratio.value=6;k.connect(x.destination);m.gain.value=pf.m?.42:0;s.gain.value=.55;m.connect(k);s.connect(k);d.delayTime.value=.31;f.gain.value=.36;lp.type='lowpass';lp.frequency.value=2200;w.connect(d);d.connect(lp);lp.connect(f);f.connect(d);lp.connect(m);
+const b=x.createBuffer(1,x.sampleRate,x.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;
+au={x,m,s,w,nb:b,st:0,t:x.currentTime+.1,last:69,sc:'home'};x.resume();setInterval(tick,60)}catch(e){au=null}}
+function tone(o){const x=au.x,{t,f,d=.3,v=.2,ty='sine',out=au.s,a=.008,to,vib=0,cut,echo=0}=o,g=x.createGain(),n=x.createOscillator();n.type=ty;n.frequency.setValueAtTime(f,t);if(to)n.frequency.exponentialRampToValueAtTime(to,t+(o.gl||d));if(o.det)n.detune.value=o.det;
+if(vib){const l=x.createOscillator(),lg=x.createGain();l.frequency.value=5.6;lg.gain.value=f*vib;l.connect(lg);lg.connect(n.frequency);l.start(t);l.stop(t+d+.1)}
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);if(o.hold)g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);let z=n;if(cut){const c=x.createBiquadFilter();c.type='lowpass';c.frequency.setValueAtTime(cut,t);c.frequency.exponentialRampToValueAtTime(Math.max(200,cut/4),t+d);n.connect(c);z=c}z.connect(g);g.connect(out);if(echo){const e=x.createGain();e.gain.value=echo;g.connect(e);e.connect(au.w)}n.start(t);n.stop(t+d+.05)}
+function noise(t,d,v,f,q=1,ty='bandpass',to,out=au.s){const x=au.x,n=x.createBufferSource(),c=x.createBiquadFilter(),g=x.createGain();n.buffer=au.nb;n.loop=true;c.type=ty;c.frequency.setValueAtTime(f,t);if(to)c.frequency.exponentialRampToValueAtTime(to,t+d);c.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(c);c.connect(g);g.connect(out);n.start(t,Math.random()*.5);n.stop(t+d+.02)}
+const ML=[69,0,72,0,76,0,75,0,74,0,0,71,0,0,68,0,69,0,72,0,77,0,76,0,74,0,72,0,71,0,0,0,76,0,77,0,81,0,80,0,77,0,0,74,0,0,71,0,72,0,76,0,74,0,68,0,69,0,0,0,0,0,0,0],
+CH=[[45,57,60,64],[40,56,59,62],[38,57,62,65],[40,56,59,62],[41,57,60,65],[38,57,62,65],[40,56,59,62],[45,57,60,64]];
+// la misma melodía, vestida según la época: l=voz, b=tempo, o=octava, c=acompañamiento, r=percusión
+const MU={home:{l:'ther',b:108,o:0,c:'vibes',r:'bongo'},v0:{l:'box',b:88,o:12,c:'box',r:0},v1:{l:'piano',b:100,o:0,c:'pah',r:0},v2:{l:'horn',b:152,o:0,c:'pah',r:'brush'},v3:{l:'ther',b:74,o:0,c:'beep',r:0},v4:{l:'synth',b:112,o:0,c:'arp',r:'disco'},v5:{l:'soft',b:80,o:0,c:'pad',r:0},w:{l:'bell',b:124,o:12,c:'arp',r:'tick'},c:{l:'flute',b:116,o:0,c:'bossa',r:'bongo'}};
+function lead(p,t,n,len,det){const f=hz(n+p.o),o=au.m;if(p.l=='ther'){tone({t,f:hz(au.last+p.o),to:f,gl:.13,d:len*1.15,v:.3,vib:.011,a:.07,hold:1,out:o,det,echo:.6})}
+else if(p.l=='box'){tone({t,f,d:1.1,v:.22,out:o,det,echo:.4});tone({t,f:f*3,d:.3,v:.05,out:o,det})}
+else if(p.l=='piano'){tone({t,f,d:.9,v:.28,ty:'triangle',out:o,det});tone({t,f:f*2,d:.4,v:.07,out:o,det:(det||0)+4})}
+else if(p.l=='horn')tone({t,f,d:Math.min(len,.32),v:.15,ty:'sawtooth',cut:2600,a:.02,out:o,det});
+else if(p.l=='synth')tone({t,f,d:len,v:.15,ty:'sawtooth',cut:3400,vib:.004,out:o,det,echo:.4});
+else if(p.l=='soft')tone({t,f,d:len*1.5,v:.22,a:.08,out:o,det,echo:.8});
+else if(p.l=='bell'){tone({t,f,d:.5,v:.17,out:o,det,echo:.3});tone({t,f:f*2.76,d:.16,v:.06,out:o})}
+else tone({t,f,d:len,v:.24,ty:'triangle',vib:.006,a:.04,hold:1,out:o,det});au.last=n}
+function tick(){if(!au||!pf.m||document.hidden||au.x.state!='running')return;if(au.t<au.x.currentTime)au.t=au.x.currentTime+.05;
+while(au.t<au.x.currentTime+.2){const p=MU[au.sc]||MU.home,l=lv(),i=au.st%64,s=i%8,c=CH[i>>3],e=30/(p.b*(1-.06*l)),t=au.t,o=au.m,det=l?(Math.random()-.5)*l*34+Math.sin(au.st/5)*l*9:0,n=ML[i];
+if(n){let k=1;while(k<8&&!ML[(i+k)%64])k++;if(!(au.st%128>=64&&p.c=='beep'))lead(p,t,n,e*Math.min(k,4)*.95,det)}
+if(p.c!='box'&&p.c!='beep'&&p.c!='pad'&&(s==0||s==4||(p.c=='bossa'&&(s==3||s==7))))tone({t,f:hz(c[0]+(s>3?7:0)),d:e*1.8,v:.3,ty:'triangle',out:o,det});
+if(p.c=='vibes'&&(s==2||s==5||s==7))tone({t,f:hz(c[1+(s%3)]+12),d:.8,v:.09,out:o,det,echo:.3});
+if(p.c=='box'&&s%2==0)tone({t,f:hz(c[1+(s/2)%3]),d:.7,v:.1,out:o,det});
+if(p.c=='pah'&&(s==2||s==6))for(const q of c.slice(1))tone({t,f:hz(q),d:.2,v:.08,ty:'triangle',out:o,det});
+if(p.c=='arp')tone({t,f:hz(c[1+i%3]+(i%2?12:0)),d:e*.8,v:.07,ty:'square',cut:1600,out:o,det});
+if(p.c=='bossa'&&(s==0||s==3||s==6))for(const q of c.slice(1))tone({t,f:hz(q),d:.24,v:.06,ty:'triangle',out:o,det});
+if(p.c=='beep'){if(s==0)tone({t,f:hz(c[0]),d:e*8,v:.2,a:.3,out:o,det});if(i%16==6||i%16==7)tone({t,f:1320,d:.07,v:.05,out:o,echo:.7})}
+if(p.c=='pad'&&s==0)for(const q of c)tone({t,f:hz(q),d:e*8.5,v:.08,a:.4,out:o,det});
+if(p.r=='bongo'){if([0,3,4,6].includes(s))tone({t,f:s%2?330:210,to:s%2?240:150,d:.12,v:.22,out:o});if(s==2||s==5)tone({t,f:420,to:340,d:.07,v:.12,out:o})}
+if(p.r=='brush')noise(t,s%4==2?.12:.04,s%4==2?.12:.05,6000,.6,'highpass',0,o);
+if(p.r=='disco'){if(s%2==0)tone({t,f:120,to:45,d:.16,v:.35,out:o});else noise(t,.05,.07,8000,.6,'highpass',0,o)}
+if(p.r=='tick')noise(t,.03,s==0?.2:.08,s%4?5200:2400,9,'bandpass',0,o);
+au.t+=e*(p.r=='brush'?(i%2?.8:1.2):1);au.st++}}
+const FX={click(t){tone({t,f:620,to:420,d:.06,v:.16,ty:'square',cut:2400})},ok(t){[69,72,76,81].forEach((n,i)=>tone({t:t+i*.07,f:hz(n+12),d:.3,v:.17,ty:'triangle'}))},
+crac(t){noise(t,.09,.9,2600,.8);noise(t+.06,.12,.6,1200,1);tone({t:t+.1,f:820,to:190,d:.75,v:.22,vib:.02,a:.03})},
+sello(t){tone({t,f:150,to:48,d:.16,v:.7});noise(t,.07,.6,900,.7)},viaje(t){tone({t,f:130,to:1500,d:1.1,v:.2,vib:.04,a:.2});noise(t,1.1,.35,300,1.4,'bandpass',5200);tone({t:t+1.05,f:hz(81),d:.6,v:.16})},
+grieta(t){noise(t,.5,.9,500,.8,'lowpass',80);tone({t,f:90,to:36,d:.5,v:.5})},boom(t){noise(t,1.9,1,1400,.6,'lowpass',60);tone({t,f:110,to:24,d:1.6,v:.8})},
+fin(t){[69,72,76].forEach((n,i)=>tone({t:t+i*.11,f:hz(n),d:.16,v:.16,ty:'sawtooth',cut:3000}));[69,76,81,85].forEach(n=>tone({t:t+.34,f:hz(n),d:1,v:.12,ty:'sawtooth',cut:3600}));noise(t+.34,.8,.12,7000,.5,'highpass')},
+rugido(t){for(const f of[62,71,94])tone({t,f:f*1.5,to:f*.6,d:1.7,v:.26,ty:'sawtooth',cut:900,vib:.13,a:.12});noise(t,1.6,.8,420,1.2,'bandpass',140)}};
+const fx=n=>{if(au&&pf.s)try{FX[n](au.x.currentTime+.01)}catch(e){}};
+const AB=document.createElement('div');AB.className='au';AB.innerHTML='<button id="mu"></button><button id="so"></button>';document.body.append(AB);
+const abd=()=>{for(const[i,k,t]of[['mu','m','Música'],['so','s','Sonidos']]){const b=$('#'+i);b.textContent=t+(pf[k]?': sí':': no');b.setAttribute('aria-pressed',!!pf[k])}};abd();
+AB.onclick=e=>{const k={mu:'m',so:'s'}[e.target.id];if(!k)return;auInit();pf[k]=pf[k]?0:1;if(au&&k=='m')au.m.gain.setTargetAtTime(pf.m?.42:0,au.x.currentTime,.05);abd();fx('click');try{localStorage.setItem('safari1a',JSON.stringify(pf))}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(au)document.hidden?au.x.suspend():au.x.resume()});
+function afterAct(a,m0,l0){const f=$('#fb'),b=$('.bar button'),k=b&&b.dataset.a,s=k=='vList'&&P?'v'+P.i:k=='wList'?'w':k=='cList'?'c':'home';
+if(au&&s!=au.sc){au.sc=s;au.st=0;au.t=au.x.currentTime+(a=='v'?1.1:.15)}
+if(S.m>m0){fx(a=='wj'?'grieta':'crac');if(a=='cs')fx('sello');if(lv()==4&&l0<4)setTimeout(()=>fx('rugido'),900)}
+else if(a=='v')fx('viaje');else if(a=='wd')fx('boom');else if(a=='cs'){fx('sello');setTimeout(()=>fx('ok'),220)}
+else if((a=='qa'&&P&&P.ph==4)||(a=='cn'&&P&&P.n>3)||(a=='wn'&&P&&P.n>5)||(a=='wsave'&&!$('#er')))fx('fin');
+else if(f&&f.className.trim()=='fb'&&['rl','wj','fr'].includes(a))fx('ok');else fx('click')}
 A.home();
 }</script></body></html>
